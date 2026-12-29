@@ -1,0 +1,22 @@
+[
+  {
+    "token": "wine",
+    "name": "Vinho",
+    "hex": "#7E1F44"
+  },
+  {
+    "token": "rose",
+    "name": "Rosa-claro",
+    "hex": "#E9A1BF"
+  },
+  {
+    "token": "black",
+    "name": "Preto",
+    "hex": "#000000"
+  },
+  {
+    "token": "white",
+    "name": "Branco",
+    "hex": "#FFFFFF"
+  }
+]

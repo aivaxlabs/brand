@@ -1,0 +1,14 @@
+{
+  "name": "aivax-brand",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "cascadium build && bun build.js",
+    "check": "bun run build && node --check public/site.js && bun test",
+    "dev": "php -S localhost:8000 -t public"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "fflate": "0.8.2"
+  }
+}

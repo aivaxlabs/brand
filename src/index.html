@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manual da marca · AIVAX</title>
+    <meta name="description" content="Baixe logos e ícones da AIVAX em SVG e PNG transparente. Consulte a paleta de cores, a tipografia e o guia de uso para designers e parceiros.">
+    <link rel="canonical" href="https://brand.aivax.net/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;f[]=sentient@400,400i&amp;display=swap">
+    <link rel="stylesheet" href="aivax.css">
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
+</head>
+<body id="inicio">
+    <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
+        <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+        <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+        <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5q0-2-2-2H5q-2 0-2 2v9q0 2 2 2"/></symbol>
+        <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M4 14v6h6M20 4l-6 6M4 20l6-6"/></symbol>
+        <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+        <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    </svg>
+    <header class="wrap">
+        <a href="#inicio"><img width="120" src="assets/aivax-logo-primary.svg" alt="AIVAX, início"></a>
+        <nav aria-label="Manual da marca">
+            <a href="#logos">Logos</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#uso">Guia de uso</a>
+        </nav>
+        <a class="external" href="https://aivax.net/">aivax.net <svg aria-hidden="true"><use href="#external"/></svg></a>
+    </header>
+    <main>
+        <div class="cover">
+            <div class="wrap">
+                <h1>Manual da <em>marca</em></h1>
+                <p>Logos, cores e orientações para aplicar a identidade visual da AIVAX nos seus projetos.</p>
+                <div class="kit">
+                    <a href="aivax-kit.zip" download><svg aria-hidden="true"><use href="#download"/></svg>Baixar kit completo</a>
+                    <span>ZIP · {{size}}</span>
+                </div>
+            </div>
+            <img src="ginkgo.webp" fetchpriority="high" alt="">
+        </div>
+        <section id="logos" class="wrap">
+            <div class="row">
+                <h2>Logos e ícones</h2>
+                <div class="choices" role="group" aria-label="Formato da marca" hidden>
+                    <button aria-controls="logo" aria-pressed="true">Logo completo</button>
+                    <button aria-controls="icon" aria-pressed="false">Símbolo</button>
+                    <button aria-controls="wordmark" aria-pressed="false">Nome</button>
+                </div>
+            </div>
+            <p class="note">Os arquivos SVG e PNG têm fundo transparente.</p>
+            {{groups}}
+        </section>
+        <section class="wrap" id="cores">
+            <div class="row">
+                <h2>Paleta de cores</h2>
+                <div class="exports">
+                    <a href="aivax.css" download><svg aria-hidden="true"><use href="#download"/></svg>CSS</a>
+                    <a href="aivax.json" download><svg aria-hidden="true"><use href="#download"/></svg>JSON</a>
+                </div>
+            </div>
+            <div class="palette">{{colors}}</div>
+            <p>O vinho destaca uma das sete pétalas na versão principal. Na inversa, o rosa-claro ocupa a mesma posição e acompanha o branco sobre fundos escuros.</p>
+        </section>
+        <section class="wrap" id="tipografia">
+            <h2>Tipografia</h2>
+            <div class="type">
+                <a href="https://www.fontshare.com/fonts/sentient" class="display">Sentient <svg aria-hidden="true"><use href="#external"/></svg></a>
+                <p>Título principal da página, em peso regular.</p>
+                <a href="https://www.fontshare.com/fonts/general-sans">General Sans <svg aria-hidden="true"><use href="#external"/></svg></a>
+                <p>Subtítulos, textos e controles do site, em pesos regular e médio.</p>
+                <a href="https://github.com/microsoft/cascadia-code">Cascadia Code <svg aria-hidden="true"><use href="#external"/></svg></a>
+                <p>Trechos de código e valores técnicos.</p>
+            </div>
+            <p>Em texto corrido, escreva <strong>AIVAX</strong>. No logo, as letras são desenhos em curvas. Use o arquivo do nome em vez de tentar reproduzi-lo com uma fonte.</p>
+        </section>
+        <section class="wrap" id="uso">
+            <h2>Guia de uso</h2>
+            <div class="examples">
+                <article>
+                    <h3><svg aria-hidden="true"><use href="#check"/></svg>Use a proporção original</h3>
+                    <div class="preview"><img src="assets/aivax-logo-primary.svg" alt="Logo com espaço livre ao redor" class="guides"></div>
+                    <p>Trave a proporção ao redimensionar. Como referência, deixe uma margem livre da altura do símbolo em cada lado.</p>
+                </article>
+                <article>
+                    <h3><svg aria-hidden="true"><use href="#cross"/></svg>Não estique o logo</h3>
+                    <div class="preview"><img class="distorted" src="assets/aivax-logo-primary.svg" alt="Exemplo incorreto: letras alongadas verticalmente"></div>
+                    <p>Se o nome não couber, use o símbolo sozinho em vez de comprimir as letras ou mudar a distância entre elas.</p>
+                </article>
+                <article>
+                    <h3><svg aria-hidden="true"><use href="#check"/></svg>Preserve o contraste</h3>
+                    <div class="preview inverse"><img src="assets/aivax-logo-inverse.svg" alt="Logo branco e rosa sobre fundo escuro"></div>
+                    <p>Escolha a versão inversa para fundos escuros. Sobre uma foto, procure uma área lisa ou use uma faixa de cor sólida.</p>
+                </article>
+                <article>
+                    <h3><svg aria-hidden="true"><use href="#cross"/></svg>Não camufle a marca</h3>
+                    <div class="preview inverse"><img src="assets/aivax-logo-primary.svg" alt="Exemplo incorreto: logo preto quase invisível no fundo escuro"></div>
+                    <p>Não use a versão principal sobre fundo escuro. Evite sombras, contornos e cores que não fazem parte do kit.</p>
+                </article>
+            </div>
+            <h2 id="como-usar">Como usar os arquivos</h2>
+            <details open>
+                <summary>Apresentações e redes sociais</summary>
+                <p>Em um slide escuro, escolha Logo completo → Inversa. Para exibir a marca com 400 px de largura em uma tela de alta densidade, baixe o PNG de 800 px. Insira o arquivo sem recortar o fundo.</p>
+            </details>
+            <details>
+                <summary>Sites, aplicativos e favicons</summary>
+                <p>Use o SVG para manter as bordas nítidas em qualquer escala. No HTML, informe <code>alt="AIVAX"</code> se o logo identificar a marca. Para a aba do navegador, use o <a href="favicon.svg" download>favicon adaptativo em SVG</a>, que acompanha o tema claro ou escuro.</p>
+            </details>
+            <details>
+                <summary>Materiais impressos</summary>
+                <p>Importe o SVG no editor e confira uma prova no tamanho final. Para impressão em uma tinta, escolha a versão preta, branca ou vinho. Combine a conversão de cores com a gráfica.</p>
+            </details>
+            <details>
+                <summary>Logo ao lado de outra marca</summary>
+                <p>Alinhe as duas marcas pelo centro visual e deixe espaço entre elas. Mantenha cada logo intacto e descreva a relação real entre as empresas, sem sugerir patrocínio ou endosso inexistente.</p>
+            </details>
+        </section>
+    </main>
+    <footer class="wrap">
+        <a href="https://aivax.net/"><img src="assets/aivax-logo-primary.svg" width="108" alt="AIVAX"></a>
+        <a href="https://github.com/aivaxlabs/brand">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="#inicio">Voltar ao topo ↑</a>
+    </footer>
+    <dialog aria-labelledby="title">
+        <form method="dialog"><h3 id="title"></h3><button aria-label="Fechar"><svg aria-hidden="true"><use href="#cross"/></svg></button></form>
+        <div class="preview"></div>
+        <div class="row">
+            <label><input type="checkbox"> Mostrar margem sugerida</label>
+            <label>Fundo <select aria-label="Fundo da prévia"><option value="primary">Claro</option><option value="inverse">Escuro</option><option value="burgundy">Vinho</option><option value="wine">Rosa</option></select></label>
+        </div>
+        <p role="status"></p>
+        <button class="switch" hidden></button>
+        <div class="controls"></div>
+    </dialog>
+    <div id="feedback" role="status"></div>
+</body>
+</html>

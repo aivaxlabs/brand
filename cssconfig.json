@@ -1,0 +1,9 @@
+{
+  "InputFiles": ["src/site.xcss"],
+  "OutputFile": "public/site.css",
+  "Pretty": true,
+  "KeepNestingSpace": true,
+  "UseVarShortcut": false,
+  "Merge": "none",
+  "FilenameTag": "none"
+}

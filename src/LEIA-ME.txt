@@ -1,0 +1,16 @@
+AIVAX · Kit de marca
+Manual e exemplos: https://brand.aivax.net/
+
+Em assets/, escolha a composição:
+logo = símbolo e nome, icon = símbolo quadrado, wordmark = nome em curvas.
+
+Escolha a cor conforme o fundo:
+primary = preto com vinho, para fundo claro.
+inverse = branco com rosa-claro, para fundo escuro.
+black, white, wine = artes de uma cor. O nome isolado usa essas três opções.
+
+Os SVGs têm cor fixa e podem ser ampliados. O número final nos PNGs é a largura em pixels. Para um slide escuro, por exemplo, use aivax-logo-inverse-800.png. Tanto o SVG quanto o PNG têm fundo transparente. Só o favicon.svg adapta as cores ao tema do navegador.
+
+Preserve a proporção. Deixe espaço livre ao redor e não acrescente efeitos. Em texto, escreva AIVAX. Para usar o nome como imagem, não tente recriá-lo com uma fonte.
+
+A paleta de quatro cores está em aivax.css e aivax.json.
