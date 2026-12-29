@@ -127,10 +127,16 @@ header .external:hover {
 }
 
 .cover {
-    position: relative;
-    overflow: hidden;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
     border-block: 1px solid var(--line);
     background: #f5f1eb;
+    padding-inline: max(6%, calc(50% - 620px));
+}
+
+.cover > .wrap {
+    width: 100%;
     padding-block: clamp(64px, 6.3vw, 96px);
 }
 
@@ -145,22 +151,16 @@ header .external:hover {
 
 .cover p {
     margin: 20px 0 32px;
-    width: min(46%, 460px);
+    width: min(95%, 460px);
     font-size: clamp(17px, 1.45vw, 20px);
     line-height: 1.45;
     color: #4f4947;
 }
 
 .cover > img {
-    position: absolute;
-    pointer-events: none;
+    width: 100%;
+    height: auto;
     mix-blend-mode: multiply;
-    width: min(52%, 930px);
-    height: 96%;
-    object-fit: cover;
-    object-position: left bottom;
-    bottom: 0;
-    left: max(53%, calc(50% + 40px));
 }
 
 .kit {
@@ -581,7 +581,13 @@ dialog .controls {
     }
 
     .cover {
-        padding: 44px 0 0;
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding-block: 44px 32px;
+    }
+
+    .cover > .wrap {
+        padding-block: 0;
     }
 
     .cover h1 {
@@ -591,15 +597,6 @@ dialog .controls {
     .cover p {
         width: 100%;
         margin: 16px 0 24px;
-    }
-
-    .cover > img {
-        position: relative;
-        left: 8%;
-        margin-top: 22px;
-        width: 100%;
-        height: 41vw;
-        object-position: left top;
     }
 }
 
