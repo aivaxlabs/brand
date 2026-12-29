@@ -26,3 +26,17 @@ test('the size picker advertises the actual dimensions of every RGBA raster', ()
         expect(header.getUint8(25)).toBe(6);
     }
 });
+
+test('the offline catalog resolves its resources and downloads inside the archive', () => {
+    const manual = new TextDecoder().decode(kit['Manual.html']);
+    expect(manual).toContain('Catálogo offline');
+    expect(manual).not.toContain('{{');
+    const references = manual.matchAll(/<(?:link|script|img|a download|option)\b[^>]*?\b(?:src|href|value)="([^"]+\.[^"]+)"/g);
+    const paths = new Set(Array.from(references, match => match[1]));
+    for (const path of paths) {
+        expect(kit[path]).toBeDefined();
+    }
+    for (const path of Object.keys(kit).filter(name => name.startsWith('assets/'))) {
+        expect(paths.has(path)).toBe(true);
+    }
+});

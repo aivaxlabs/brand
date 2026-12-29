@@ -1,5 +1,11 @@
 AIVAX · Kit de marca
-Manual e exemplos: https://brand.aivax.net/
+Extraia a pasta inteira e abra Manual.html no navegador. O catálogo, as prévias e os downloads locais funcionam sem internet. O manual usa as fontes disponíveis no dispositivo; os logos permanecem em curvas. Os sites das fontes exigem conexão.
+
+Versão online: https://brand.aivax.net/
+
+Histórico
+1.1 · Inclui o manual interativo offline. Nenhuma alteração nos logos ou na paleta.
+1.0 · Publicação inicial: 13 SVGs e 62 PNGs transparentes.
 
 Em assets/, escolha a composição:
 logo = símbolo e nome, icon = símbolo quadrado, wordmark = nome em curvas.

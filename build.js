@@ -90,12 +90,31 @@ await publish('aivax.css', strToU8(`:root {\n${tokens.join('\n')}\n}\n`));
 await publish('aivax.json', strToU8(JSON.stringify(colors, null, 2) + '\n'));
 kit['favicon.svg'] = await Bun.file('public/favicon.svg').bytes();
 kit['LEIA-ME.txt'] = await Bun.file('src/LEIA-ME.txt').bytes();
-const archive = zipSync(kit, { mtime: new Date(2026, 11, 6) });
-await Bun.write('public/aivax-kit.zip', archive);
-
+const version = '1.1';
 const template = await Bun.file('src/index.html').text();
 const html = template
-    .replace('{{size}}', `${(archive.length / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} MB`)
+    .replace('{{version}}', version)
     .replace('{{groups}}', groups.join('\n'))
     .replace('{{colors}}', colors.map(swatch).join('\n'));
-await Bun.write('public/index.html', html);
+
+const offline = new HTMLRewriter()
+    .on('link[href^="https:"], .cover > img', { element: element => element.remove() })
+    .on('.cover p', {
+        element(element) {
+            element.setInnerContent('Catálogo offline. Os arquivos originais ficam na pasta assets, ao lado deste manual.');
+        }
+    })
+    .on('.kit', {
+        element(element) {
+            element.setInnerContent(`<span>Kit v${version}</span><a href="https://brand.aivax.net/">Consultar versão online</a>`, { html: true });
+        }
+    })
+    .transform(html);
+kit['Manual.html'] = strToU8(offline);
+for (const filename of ['site.css', 'site.js']) {
+    kit[filename] = strToU8((await Bun.file(`public/${filename}`).text()).replaceAll('\r\n', '\n'));
+}
+const archive = zipSync(kit, { mtime: new Date(2026, 11, 29) });
+await Bun.write('public/aivax-kit.zip', archive);
+const size = (archive.length / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+await Bun.write('public/index.html', html.replace('{{size}}', `${size} MB`));
