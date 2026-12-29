@@ -29,7 +29,10 @@ test('the size picker advertises the actual dimensions of every RGBA raster', ()
 
 test('the offline catalog resolves its resources and downloads inside the archive', () => {
     const manual = new TextDecoder().decode(kit['Manual.html']);
-    expect(manual).toContain('Catálogo offline');
+    expect(html).toContain('<html lang="en">');
+    expect(manual).toContain('<html lang="en">');
+    expect(manual).toContain('Offline catalog');
+    expect(new TextDecoder().decode(kit['README.txt'])).toContain('Manual.html');
     expect(manual).not.toContain('{{');
     const references = manual.matchAll(/<(?:link|script|img|a download|option)\b[^>]*?\b(?:src|href|value)="([^"]+\.[^"]+)"/g);
     const paths = new Set(Array.from(references, match => match[1]));

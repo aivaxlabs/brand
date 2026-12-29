@@ -1,22 +1,22 @@
 [
   {
     "token": "wine",
-    "name": "Vinho",
+    "name": "Wine",
     "hex": "#7E1F44"
   },
   {
     "token": "rose",
-    "name": "Rosa-claro",
+    "name": "Light pink",
     "hex": "#E9A1BF"
   },
   {
     "token": "black",
-    "name": "Preto",
+    "name": "Black",
     "hex": "#000000"
   },
   {
     "token": "white",
-    "name": "Branco",
+    "name": "White",
     "hex": "#FFFFFF"
   }
 ]

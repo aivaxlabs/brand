@@ -1,22 +1,26 @@
-AIVAX · Kit de marca
-Extraia a pasta inteira e abra Manual.html no navegador. O catálogo, as prévias e os downloads locais funcionam sem internet. O manual usa as fontes disponíveis no dispositivo; os logos permanecem em curvas. Os sites das fontes exigem conexão.
+AIVAX · Brand kit
 
-Versão online: https://brand.aivax.net/
+Extract the entire ZIP and open Manual.html in your browser. The catalog, previews and downloads work offline. The guide uses fonts available on your device. The logos use outlines and need no fonts. Links to font websites require an internet connection.
 
-Histórico
-1.1 · Inclui o manual interativo offline. Nenhuma alteração nos logos ou na paleta.
-1.0 · Publicação inicial: 13 SVGs e 62 PNGs transparentes.
+Online guide: https://brand.aivax.net/
 
-Em assets/, escolha a composição:
-logo = símbolo e nome, icon = símbolo quadrado, wordmark = nome em curvas.
+Choose a file in the assets folder:
+logo = symbol and wordmark together
+icon = symbol on a square canvas
+wordmark = custom lettering only
 
-Escolha a cor conforme o fundo:
-primary = preto com vinho, para fundo claro.
-inverse = branco com rosa-claro, para fundo escuro.
-black, white, wine = artes de uma cor. O nome isolado usa essas três opções.
+Choose a version for your background:
+primary = black with a wine accent for light backgrounds
+inverse = white with a light pink accent for dark backgrounds
+black, white, wine = single-color artwork. The wordmark comes in these three colors only.
 
-Os SVGs têm cor fixa e podem ser ampliados. O número final nos PNGs é a largura em pixels. Para um slide escuro, por exemplo, use aivax-logo-inverse-800.png. Tanto o SVG quanto o PNG têm fundo transparente. Só o favicon.svg adapta as cores ao tema do navegador.
+SVG files scale without losing detail. The number at the end of each PNG filename is its width in pixels. For example, use aivax-logo-inverse-800.png on a dark slide. SVGs and PNGs have transparent backgrounds. Only favicon.svg adapts to the browser’s theme.
 
-Preserve a proporção. Deixe espaço livre ao redor e não acrescente efeitos. Em texto, escreva AIVAX. Para usar o nome como imagem, não tente recriá-lo com uma fonte.
+Keep the original proportions, leave clear space around the logo and avoid effects. Write AIVAX in all caps in running text. Use the wordmark file rather than recreating the lettering with a font.
 
-A paleta de quatro cores está em aivax.css e aivax.json.
+Find all four brand colors in aivax.css and aivax.json.
+
+Version history
+1.2 · English guide, previews and color names. Logo artwork and color values are unchanged.
+1.1 · Added the interactive offline guide.
+1.0 · Initial release with 13 SVGs and 62 transparent PNGs.

@@ -2,22 +2,22 @@ import { Resvg } from '@resvg/resvg-js';
 import { strToU8, zipSync } from 'fflate';
 
 const colors = [
-    { token: 'wine', name: 'Vinho', hex: '#7E1F44' },
-    { token: 'rose', name: 'Rosa-claro', hex: '#E9A1BF' },
-    { token: 'black', name: 'Preto', hex: '#000000' },
-    { token: 'white', name: 'Branco', hex: '#FFFFFF' }
+    { token: 'wine', name: 'Wine', hex: '#7E1F44' },
+    { token: 'rose', name: 'Light pink', hex: '#E9A1BF' },
+    { token: 'black', name: 'Black', hex: '#000000' },
+    { token: 'white', name: 'White', hex: '#FFFFFF' }
 ];
 const forms = {
-    logo: 'Logo completo',
-    icon: 'Símbolo',
-    wordmark: 'Nome'
+    logo: 'Full logo',
+    icon: 'Symbol',
+    wordmark: 'Wordmark'
 };
 const variants = {
-    primary: 'Principal',
-    inverse: 'Inversa',
-    wine: 'Vinho',
-    black: 'Preta',
-    white: 'Branca'
+    primary: 'Primary',
+    inverse: 'Inverse',
+    wine: 'Wine',
+    black: 'Black',
+    white: 'White'
 };
 const kit = {};
 
@@ -34,8 +34,8 @@ function swatch({ token, name, hex }) {
     const rgb = hex.slice(1).match(/../g).map(pair => parseInt(pair, 16)).join(', ');
     return `<article style="--color: var(--aivax-${token})">
         <h3>${name}</h3>
-        <button data-copy="${hex}" aria-label="Copiar ${hex}">${hex} ${icon('copy')}</button>
-        <button data-copy="rgb(${rgb})" aria-label="Copiar RGB ${rgb}">RGB ${rgb} ${icon('copy')}</button>
+        <button data-copy="${hex}" aria-label="Copy ${hex}">${hex} ${icon('copy')}</button>
+        <button data-copy="rgb(${rgb})" aria-label="Copy RGB ${rgb}">RGB ${rgb} ${icon('copy')}</button>
     </article>`;
 }
 
@@ -53,18 +53,18 @@ async function card(form, variant) {
         options.push(`<option value="${path}" ${width === defaultWidth ? 'selected' : ''}>${width} × ${image.height} px</option>`);
     }
 
-    const usage = ['white', 'inverse'].includes(variant) ? 'Para fundos escuros' : 'Para fundos claros';
+    const usage = ['white', 'inverse'].includes(variant) ? 'For dark backgrounds' : 'For light backgrounds';
     const title = `${forms[form]} · ${variants[variant]} · ${usage}`;
     return `<article class="asset" data-variant="${variant}">
         <div class="preview ${variant}">
             <img src="${file}.svg" alt="AIVAX: ${title}">
-            <button class="expand" aria-label="Ampliar ${title}" hidden>${icon('expand')}</button>
+            <button class="expand" aria-label="Preview ${title}" hidden>${icon('expand')}</button>
         </div>
         <div class="row caption"><h3>${variants[variant]}</h3><span>${usage}</span></div>
-        <label hidden>Tamanho do PNG <select aria-label="Tamanho do PNG: ${title}">${options.join('')}</select></label>
+        <label hidden>PNG size <select aria-label="PNG size: ${title}">${options.join('')}</select></label>
         <div class="actions">
-            <a download href="${file}.svg" aria-label="Baixar SVG: ${title}">${icon('download')} SVG</a>
-            <a download class="png" href="${file}-${defaultWidth}.png" aria-label="Baixar PNG: ${title}">${icon('download')} PNG</a>
+            <a download href="${file}.svg" aria-label="Download SVG: ${title}">${icon('download')} SVG</a>
+            <a download class="png" href="${file}-${defaultWidth}.png" aria-label="Download PNG: ${title}">${icon('download')} PNG</a>
         </div>
     </article>`;
 }
@@ -78,7 +78,7 @@ for (const form of Object.keys(forms)) {
     }
     let extra = '';
     if (cards.length > 3) {
-        extra = `<details><summary>Versões em preto e branco</summary><div class="grid">${cards.slice(3).join('\n')}</div></details>`;
+        extra = `<details><summary>Black and white versions</summary><div class="grid">${cards.slice(3).join('\n')}</div></details>`;
     }
     groups.push(`<div id="${form}" class="group" aria-label="${forms[form]}" role="group">
         <div class="grid">${cards.slice(0, 3).join('\n')}</div>${extra}
@@ -89,8 +89,8 @@ const tokens = colors.map(color => `  --aivax-${color.token}: ${color.hex};`);
 await publish('aivax.css', strToU8(`:root {\n${tokens.join('\n')}\n}\n`));
 await publish('aivax.json', strToU8(JSON.stringify(colors, null, 2) + '\n'));
 kit['favicon.svg'] = await Bun.file('public/favicon.svg').bytes();
-kit['LEIA-ME.txt'] = await Bun.file('src/LEIA-ME.txt').bytes();
-const version = '1.1';
+kit['README.txt'] = await Bun.file('src/LEIA-ME.txt').bytes();
+const version = '1.2';
 const template = await Bun.file('src/index.html').text();
 const html = template
     .replace('{{version}}', version)
@@ -101,12 +101,12 @@ const offline = new HTMLRewriter()
     .on('link[href^="https:"], .cover > img', { element: element => element.remove() })
     .on('.cover p', {
         element(element) {
-            element.setInnerContent('Catálogo offline. Os arquivos originais ficam na pasta assets, ao lado deste manual.');
+            element.setInnerContent('Offline catalog. Find the original files in the assets folder next to this guide.');
         }
     })
     .on('.kit', {
         element(element) {
-            element.setInnerContent(`<span>Kit v${version}</span><a href="https://brand.aivax.net/">Consultar versão online</a>`, { html: true });
+            element.setInnerContent(`<span>Kit v${version}</span><a href="https://brand.aivax.net/">View online</a>`, { html: true });
         }
     })
     .transform(html);
@@ -116,5 +116,5 @@ for (const filename of ['site.css', 'site.js']) {
 }
 const archive = zipSync(kit, { mtime: new Date(2026, 11, 29) });
 await Bun.write('public/aivax-kit.zip', archive);
-const size = (archive.length / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+const size = (archive.length / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1 });
 await Bun.write('public/index.html', html.replace('{{size}}', `${size} MB`));

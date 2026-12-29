@@ -26,7 +26,7 @@ function updateDownload(container) {
     const size = container.querySelector('select');
     const link = container.querySelector('.png');
     link.href = size.value;
-    link.ariaLabel = `Baixar PNG: ${container.querySelector('img').alt} · ${size.selectedOptions[0].text}`;
+    link.ariaLabel = `Download PNG: ${container.querySelector('img').alt} · ${size.selectedOptions[0].text}`;
 }
 
 function showAsset(asset, index) {
@@ -57,15 +57,15 @@ function updatePreview() {
     if (!correction.hidden) {
         const group = currentAsset.closest('.group');
         const target = group.querySelectorAll('.asset')[darkSurface ? 1 : 0];
-        correction.textContent = `Usar versão ${target.querySelector('h3').textContent}`;
+        correction.textContent = `Switch to ${target.querySelector('h3').textContent}`;
         correction.onclick = () => {
             showAsset(target, controls.querySelector('select').selectedIndex);
             controls.querySelector('select').focus();
         };
     }
     dialog.querySelector('p').textContent = darkArt === darkSurface
-        ? 'Contraste baixo. Escolha outra versão da marca para este fundo.'
-        : 'O fundo e as guias não fazem parte do arquivo.';
+        ? 'Low contrast. Choose a different version for this background.'
+        : 'The background and guides are for preview only.';
 }
 background.addEventListener('change', updatePreview);
 margin.addEventListener('change', updatePreview);
@@ -93,9 +93,9 @@ for (const button of document.querySelectorAll('[data-copy]')) {
         const value = button.dataset.copy;
         try {
             await navigator.clipboard.writeText(value);
-            feedback.textContent = `Copiado: ${value}`;
+            feedback.textContent = `Copied: ${value}`;
         } catch {
-            feedback.textContent = `Sem acesso à área de transferência. Copie manualmente: ${value}`;
+            feedback.textContent = `Clipboard unavailable. Copy this value manually: ${value}`;
         }
         clearTimeout(resetFeedback);
         resetFeedback = setTimeout(() => { feedback.textContent = ''; }, 4000);
